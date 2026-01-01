@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 太阳系运行动画 - 使用SVG技术实现 -->
+<!-- 作者：AI Assistant -->
+<!-- 日期：2024年 -->
+<!-- 说明：模拟太阳系运行，包含太阳和八大行星，反映真实相对大小和公转周期 -->
+<svg width="1200" height="800" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800">
+    <!-- 背景 - 深蓝色太空 -->
+    <rect width="1200" height="800" fill="#000011"/>
+    
+    <!-- 太阳系容器，设置中心点以便所有行星围绕中心旋转 -->
+    <g id="solar-system" transform="translate(600, 400)">
+        <!-- 太阳 - 中心天体 -->
+        <circle id="sun" cx="0" cy="0" r="30" fill="#FFD700" stroke="#FFA500" stroke-width="2">
+            <!-- 太阳光晕效果 -->
+            <filter id="sun-glow" x="-50%" y="-50%" width="200%" height="200%">
+                <feGaussianBlur stdDeviation="10" result="blur"/>
+                <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+            </filter>
+            <animate attributeName="filter" values="none;#sun-glow;none" dur="4s" repeatCount="indefinite"/>
+        </circle>
+
+        <!-- 行星轨道 - 使用半透明白色线条 -->
+        <!-- 轨道半径基于视觉平衡调整，确保所有行星都能在画布内显示 -->
+        <!-- 水星轨道 -->
+        <ellipse id="mercury-orbit" cx="0" cy="0" rx="60" ry="58" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
+        <!-- 金星轨道 -->
+        <ellipse id="venus-orbit" cx="0" cy="0" rx="90" ry="88" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
+        <!-- 地球轨道 -->
+        <ellipse id="earth-orbit" cx="0" cy="0" rx="120" ry="118" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
+        <!-- 火星轨道 -->
+        <ellipse id="mars-orbit" cx="0" cy="0" rx="150" ry="148" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
+        <!-- 木星轨道 -->
+        <ellipse id="jupiter-orbit" cx="0" cy="0" rx="200" ry="198" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
+        <!-- 土星轨道 -->
+        <ellipse id="saturn-orbit" cx="0" cy="0" rx="260" ry="258" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
+        <!-- 天王星轨道 -->
+        <ellipse id="uranus-orbit" cx="0" cy="0" rx="320" ry="318" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
+        <!-- 海王星轨道 -->
+        <ellipse id="neptune-orbit" cx="0" cy="0" rx="380" ry="378" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
+        
+        <!-- 行星图形和动画 -->
+        <!-- 基于视觉平衡调整的行星大小，保持相对比例 -->
+        <!-- 水星 - 最小的行星，灰色 -->
+        <g id="mercury">
+            <circle cx="60" cy="0" r="3" fill="#A0A0A0" stroke="#808080" stroke-width="0.5"/>
+            <!-- 水星公转动画 - 周期约0.24地球年 -->
+            <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="2.4s" repeatCount="indefinite"/>
+        </g>
+        
+        <!-- 金星 - 黄色 -->
+        <g id="venus">
+            <circle cx="90" cy="0" r="5" fill="#FFC649" stroke="#E6B03D" stroke-width="0.5"/>
+            <!-- 金星公转动画 - 周期约0.62地球年 -->
+            <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="6.2s" repeatCount="indefinite"/>
+        </g>
+        
+        <!-- 地球 - 蓝色带绿色 -->
+        <g id="earth">
+            <circle cx="120" cy="0" r="5.5" fill="#4A90E2" stroke="#3A7BC8" stroke-width="0.5"/>
+            <!-- 地球公转动画 - 周期1地球年 -->
+            <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="10s" repeatCount="indefinite"/>
+        </g>
+        
+        <!-- 火星 - 红色 -->
+        <g id="mars">
+            <circle cx="150" cy="0" r="4" fill="#E25822" stroke="#C84D1E" stroke-width="0.5"/>
+            <!-- 火星公转动画 - 周期约1.88地球年 -->
+            <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="18.8s" repeatCount="indefinite"/>
+        </g>
+        
+        <!-- 木星 - 最大的行星，棕黄色 -->
+        <g id="jupiter">
+            <circle cx="200" cy="0" r="12" fill="#E2C08D" stroke="#C8AA7D" stroke-width="0.5"/>
+            <!-- 木星公转动画 - 周期约11.86地球年 -->
+            <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="118.6s" repeatCount="indefinite"/>
+        </g>
+        
+        <!-- 土星 - 黄色，带有光环 -->
+        <g id="saturn">
+            <circle cx="260" cy="0" r="10" fill="#FAD5A5" stroke="#E6C194" stroke-width="0.5"/>
+            <!-- 土星环 -->
+            <ellipse cx="260" cy="0" rx="16" ry="3" fill="none" stroke="#D4B088" stroke-width="0.8" opacity="0.7"/>
+            <!-- 土星公转动画 - 周期约29.46地球年 -->
+            <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="294.6s" repeatCount="indefinite"/>
+        </g>
+        
+        <!-- 天王星 - 青色 -->
+        <g id="uranus">
+            <circle cx="320" cy="0" r="7" fill="#4FD0E7" stroke="#3FB0C7" stroke-width="0.5"/>
+            <!-- 天王星公转动画 - 周期约84.01地球年 -->
+            <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="840.1s" repeatCount="indefinite"/>
+        </g>
+        
+        <!-- 海王星 - 深蓝色 -->
+        <g id="neptune">
+            <circle cx="380" cy="0" r="6.5" fill="#4166F5" stroke="#3654D5" stroke-width="0.5"/>
+            <!-- 海王星公转动画 - 周期约164.79地球年 -->
+            <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="1647.9s" repeatCount="indefinite"/>
+        </g>
+    </g>
+</svg>
